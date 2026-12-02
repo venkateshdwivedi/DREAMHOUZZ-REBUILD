@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DreamHouzz — Modular kitchens, wardrobes and full home interiors in JP Nagar, Bangalore</title>
+<meta name="description" content="DreamHouzz builds modular kitchens, wardrobes, entertainment units and full home interiors in Bangalore. Factory-made, fitted in 45 days, 5-year warranty. JP Nagar 7th Phase. Call +91 77957 49218.">
+<link rel="canonical" href="https://dreamhouzz.co.in/">
+<meta property="og:title" content="DreamHouzz — Architecture &amp; Interiors, JP Nagar, Bangalore">
+<meta property="og:description" content="Modular kitchens, wardrobes and full home interiors. Built in Bangalore in 45 days.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dreamhouzz.co.in/">
+<meta property="og:image" content="img/og-image.jpg">
+<link rel="icon" href="img/favicon.png" sizes="32x32">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
+
+<style>
+/* ── Palette (DIRECTION.md + DESIGN-BLUEPRINT.md) ──────── */
+:root{
+  --charcoal:#1A1A1A;
+  --amber:#D4A843;
+  --cream:#F5F0E8;
+  --brass:#A8894A;
+  --graphite:#2A2A2A;
+  --moss:#2C3E2D;
+  --sand:#E8DDD0;
+  --ink-soft:#55504A;
+  --dim:rgba(245,240,232,.72);
+  --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --body:"Libre Franklin","Segoe UI",sans-serif;
+  /* Type scale — DESIGN-BLUEPRINT.md */
+  --display-hero:clamp(56px,9vw,130px);
+  --display-section:clamp(44px,7vw,96px);
+  --display-mega:clamp(72px,14vw,200px);
+  --display-accent:clamp(36px,5vw,64px);
+  --read-large:clamp(18px,2.5vw,24px);
+  --gut:clamp(1.1rem,4vw,3.5rem);
+  --bar:0px;
+  --hdr:76px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--charcoal);color:var(--cream);
+  font-family:var(--body);font-size:clamp(1rem,.96rem + .18vw,1.075rem);
+  line-height:1.65;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:400;line-height:1.04;text-wrap:balance}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;box-shadow:0 0 0 2px var(--charcoal);border-radius:1px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:var(--gut);top:-100px;z-index:10000;background:var(--amber);color:var(--charcoal);padding:.7rem 1.1rem;font-weight:600;transition:top .2s}
+.skip:focus{top:.5rem}
+.eyebrow{display:block;font-family:var(--body);font-size:14px;font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase;line-height:1.4}
+
+/* ── Brass reveal line (the motif) ────────────────────── */
+.reveal-line{display:block;position:relative;height:1px;background:var(--brass);width:min(190px,34vw);margin:0 0 1.6rem}
+.reveal-line::after{content:"";position:absolute;right:-6px;top:-2.5px;width:6px;height:6px;background:var(--amber)}
+
+/* ── Scroll progress ──────────────────────────────────── */
+.scroll-progress{position:fixed;top:0;left:0;z-index:9999;height:3px;width:0%;background:var(--amber);pointer-events:none}
+@media (pointer:coarse){.scroll-progress{display:none}}
+
+/* ── Header ───────────────────────────────────────────── */
+.top{
+  position:sticky;top:0;z-index:900;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:1.15rem var(--gut);
+  background:rgba(26,26,26,.82);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(168,137,74,.3);
+  transition:padding .3s ease;
+}
+.top.scrolled{padding-top:.55rem;padding-bottom:.55rem}
+@media (pointer:coarse){.top.scrolled{padding-top:1.15rem;padding-bottom:1.15rem}}
+.top img{width:170px;height:31px}
+@media (max-width:560px){:root{--hdr:62px}}
+@media (max-width:420px){.top img{width:132px;height:24px}}
+.nav{display:flex;align-items:center;gap:clamp(.9rem,2vw,1.9rem);font-size:.82rem;letter-spacing:.07em;text-transform:uppercase}
+.nav a{text-decoration:none;color:var(--dim);transition:color .2s}
+.nav a:hover{color:var(--amber)}
+.nav .call{color:var(--charcoal);background:var(--amber);padding:.52rem 1rem;font-weight:600;letter-spacing:.04em}
+.nav .call:hover{color:var(--charcoal);background:#e2b955}
+@media (max-width:860px){.nav .hide-sm{display:none}}
+@media (max-width:560px){.nav .call{display:none}}
+
+/* ── Buttons ──────────────────────────────────────────── */
+.btn{display:inline-block;text-decoration:none;font-weight:600;font-size:.95rem;
+  padding:1.05rem 1.9rem;letter-spacing:.02em;border-radius:4px;border:0;cursor:pointer;
+  font-family:var(--body);transition:background .2s,color .2s}
+.btn-amber{background:var(--amber);color:var(--charcoal)}
+.btn-amber:hover{background:#e2b955}
+
+/* ══ 1. HERO — split, text left / photo right ══════════ */
+.hero{position:relative;min-height:calc(100svh - var(--hdr));
+  display:grid;grid-template-columns:1fr 1fr;background:var(--charcoal);isolation:isolate}
+.hero-media{position:relative;grid-column:2;grid-row:1;overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-media::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,#1A1A1A 0%,rgba(26,26,26,.72) 16%,rgba(26,26,26,.18) 52%,rgba(26,26,26,0) 100%)}
+.hero-text{grid-column:1;grid-row:1;z-index:1;align-self:center;
+  padding:clamp(2.2rem,7vh,5rem) clamp(1rem,2.5vw,2.4rem) calc(clamp(2.2rem,7vh,5rem) + var(--bar)) var(--gut)}
+.hero-place{color:var(--brass);margin:0 0 1.4rem}
+.hero h1{font-family:var(--display);font-weight:300;font-size:var(--display-hero);
+  letter-spacing:-.025em;line-height:.94}
+.hero h1 em{display:block;font-style:italic;color:var(--amber);
+  font-size:var(--display-accent);line-height:1.08;margin-top:.45em}
+.hero-sub{margin:1.8rem 0 2.2rem;max-width:480px;color:var(--dim);
+  font-size:clamp(1rem,.95rem + .3vw,1.12rem)}
+@media (min-width:861px) and (max-height:900px){
+  .hero h1{font-size:clamp(44px,6.2vw,86px)}
+  .hero h1 em{font-size:clamp(30px,3.4vw,44px)}
+  .hero-sub{margin:1.1rem 0 1.5rem;font-size:1rem}
+  .hero-place{margin-bottom:.9rem}
+}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;min-height:calc(100svh - var(--hdr))}
+  .hero-media{grid-column:1;grid-row:1;position:absolute;inset:0}
+  .hero-media::after{background:linear-gradient(180deg,rgba(18,18,18,.55) 0%,rgba(18,18,18,.68) 42%,rgba(18,18,18,.93) 100%)}
+  .hero-text{grid-column:1;grid-row:1;align-self:end;padding:24px;
+    padding-bottom:calc(28px + var(--bar))}
+  .hero h1{font-size:clamp(40px,10.5vw,70px)}
+  .hero h1 em{font-size:clamp(25px,6.4vw,40px)}
+  .hero-sub{margin:1.2rem 0 1.6rem}
+  .hero-place{font-size:12px;letter-spacing:.16em;margin-bottom:.8rem}
+}
+@media (max-width:860px) and (max-height:700px){.hero-sub{display:none}}
+
+/* ══ 2. SERVICES — "interiors." dominates ══════════════ */
+.statement{background:var(--cream);color:var(--charcoal);
+  padding:clamp(4.5rem,13vh,9rem) var(--gut) clamp(3rem,8vh,5rem)}
+.statement-inner{max-width:1400px;margin:0 auto}
+.statement h2{font-family:var(--display);font-weight:300;margin:0}
+.statement .eyebrow{color:var(--brass);margin-bottom:.9rem;font-family:var(--body)}
+/* Sized off the measured glyph width so the word really does span the page:
+   Cormorant italic "interiors." runs ~2.75em wide, so 30vw ≈ 90% of the line. */
+.st-mega{display:block;font-style:italic;font-size:clamp(72px,30vw,460px);
+  line-height:.88;letter-spacing:-.04em;color:var(--charcoal)}
+.st-accent{display:block;font-size:var(--display-accent);line-height:1.06;
+  letter-spacing:-.02em;color:var(--brass);max-width:11em;margin-top:.35em}
+.svc-strip{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;
+  margin:clamp(2.8rem,8vh,5rem) 0 0;padding-bottom:4px;
+  scrollbar-width:none;-ms-overflow-style:none}
+.svc-strip::-webkit-scrollbar{display:none}
+.svc{position:relative;flex:0 0 280px;width:280px;height:360px;overflow:hidden;background:var(--graphite)}
+.svc img{width:100%;height:100%;object-fit:cover}
+.svc::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(transparent 38%,rgba(14,14,14,.86))}
+.svc span{position:absolute;left:1.1rem;right:1.1rem;bottom:1.05rem;z-index:1;
+  color:#fff;font-size:1.05rem;font-weight:500;letter-spacing:.01em;line-height:1.25}
+.statement-note{margin:clamp(2.4rem,6vh,3.6rem) 0 0;max-width:46ch;color:var(--ink-soft);font-size:.96rem}
+.statement-rule{height:1px;background:var(--brass);opacity:.5;margin:clamp(2.6rem,7vh,4rem) 0 0}
+@media (max-width:560px){
+  .svc{flex:0 0 232px;width:232px;height:300px}
+  .svc span{font-size:.95rem}
+}
+
+/* ══ 3. 3D BUILD — layout untouched, type per blueprint ══ */
+.build-section{background:var(--charcoal);color:var(--cream);overflow:hidden}
+.build-layout{display:grid;grid-template-columns:1fr 1.18fr;gap:clamp(1.5rem,4vw,3.6rem);
+  max-width:1320px;margin:0 auto;min-height:100svh;align-items:center;
+  padding:calc(var(--hdr) + clamp(.8rem,2.5vh,2rem)) var(--gut) clamp(1.4rem,4vh,3rem)}
+.build-heading{font-family:var(--display);font-weight:300;font-size:var(--display-section);
+  letter-spacing:-.025em;line-height:.98}
+.build-lede{color:rgba(255,255,255,.6);font-size:.96rem;max-width:40ch;margin-top:1rem}
+.build-step-list{list-style:none;margin:clamp(1.3rem,3vh,2.2rem) 0 0;padding:0;
+  border-top:1px solid rgba(168,137,74,.26)}
+.build-step{display:grid;grid-template-columns:2.3rem 1fr;gap:.9rem;padding:.72rem 0;
+  border-bottom:1px solid rgba(168,137,74,.18);opacity:.32;transition:opacity .4s ease}
+.build-step.active{opacity:1}
+.build-step-num{font-variant-numeric:tabular-nums;font-size:.74rem;letter-spacing:.1em;color:var(--amber);padding-top:.34rem}
+.build-step strong{font-weight:600;font-size:.95rem;display:block;color:#fff}
+.build-step p{margin:.18rem 0 0;font-size:.855rem;color:rgba(255,255,255,.6);line-height:1.5}
+.build-canvas-wrap{position:relative;padding-right:1.9rem}
+#build-canvas{width:100%;aspect-ratio:4/3;display:block}
+.build-progress-rail{position:absolute;right:0;top:0;width:3px;height:100%;background:rgba(245,240,232,.12)}
+.build-progress-fill{width:100%;height:0%;background:var(--amber);transition:height .1s linear}
+.build-canvas-note{position:absolute;left:0;bottom:-1.45rem;margin:0;font-size:.7rem;letter-spacing:.1em;
+  text-transform:uppercase;color:rgba(255,255,255,.45)}
+.finish-picker{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:clamp(1.5rem,4vh,2.4rem)}
+.finish-label{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.5);width:100%;margin-bottom:.15rem}
+.finish-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.44rem .9rem;
+  border:1px solid rgba(168,137,74,.42);background:transparent;color:var(--cream);
+  cursor:pointer;font:inherit;font-size:.83rem}
+.finish-btn::before{content:"";width:11px;height:11px;background:var(--sw);flex:none}
+.finish-btn:hover{border-color:var(--amber)}
+.finish-btn.active{border-color:var(--amber);background:rgba(212,168,67,.14)}
+/* The pin holds one screen: the blueprint size applies where it fits. */
+@media (min-width:861px) and (max-height:900px){
+  .build-heading{font-size:clamp(34px,4.4vw,58px)}
+  .build-lede{display:none}
+}
+@media (max-width:860px){
+  .build-layout{grid-template-columns:1fr;align-items:start;gap:1rem;
+    padding:calc(var(--hdr) + .7rem) var(--gut) calc(.8rem + var(--bar))}
+  .build-canvas-wrap{order:-1;padding-right:1.4rem}
+  .build-heading{font-size:clamp(28px,6.6vw,42px)}
+  .build-step p{display:none}
+  .build-step{padding:.46rem 0}
+  .build-lede{display:none}
+  .build-step-list{margin-top:.9rem}
+  #build-canvas{aspect-ratio:16/10}
+  .finish-picker{margin-top:1rem;gap:.4rem}
+  .finish-btn{padding:.36rem .7rem;font-size:.78rem}
+  .build-canvas-note{bottom:-1.25rem;font-size:.63rem}
+}
+@media (max-width:860px) and (max-height:720px){
+  .build-heading{font-size:22px}
+  #build-canvas{aspect-ratio:21/9}
+  .build-canvas-note{display:none}
+  .build-layout{gap:.8rem}
+  .build-step{padding:.3rem 0}
+  .build-step strong{font-size:.86rem}
+  .build-step-list{margin-top:.65rem}
+  .finish-picker{margin-top:.65rem;gap:.3rem}
+  .finish-label{font-size:.64rem;margin-bottom:0}
+  .finish-btn{padding:.28rem .58rem;font-size:.73rem}
+}
+
+/* ══ 4. PROJECTS — asymmetric masonry ══════════════════ */
+.work{background:var(--graphite);padding:clamp(3.6rem,10vh,6.5rem) var(--gut)}
+.work-inner{max-width:1500px;margin:0 auto}
+.work h2{font-family:var(--display);font-weight:300;font-size:var(--display-section);
+  letter-spacing:-.025em;line-height:.98;max-width:9.5em;text-align:left}
+.work-sub{margin:1.2rem 0 clamp(2rem,5vh,3.2rem);max-width:640px;
+  color:rgba(245,240,232,.6);font-size:14px;letter-spacing:.08em;text-transform:uppercase;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;grid-auto-flow:dense}
+.tile{position:relative;margin:0;overflow:hidden;background:#222;grid-column:span 1;aspect-ratio:1/1}
+.grid > .tile:nth-child(6n+1),.grid > .tile:nth-child(6n){grid-column:span 2;aspect-ratio:16/10}
+.grid > .tile:nth-last-child(-n+2){grid-column:span 2;aspect-ratio:16/10}
+.tile button{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in;color:inherit;font:inherit;text-align:left}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+.tile button:hover img{transform:scale(1.035)}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:2.2rem .9rem .75rem;
+  background:linear-gradient(transparent,rgba(12,12,12,.88));
+  font-size:.8rem;letter-spacing:.01em;color:#fff;pointer-events:none}
+.cap b{font-weight:600}
+.cap span{color:rgba(255,255,255,.7)}
+.badge{position:absolute;top:8px;right:8px;z-index:2;pointer-events:none;
+  background:rgba(212,168,67,.85);color:var(--charcoal);font-size:11px;font-weight:600;
+  letter-spacing:.09em;text-transform:uppercase;padding:4px 10px;border-radius:999px;line-height:1}
+.work-foot{margin:clamp(1.6rem,4vh,2.4rem) 0 0;font-size:.82rem;color:rgba(245,240,232,.52);max-width:62ch}
+@media (max-width:760px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .grid > .tile:nth-child(6n+1),.grid > .tile:nth-child(6n),
+  .grid > .tile:nth-last-child(-n+2){grid-column:span 2;aspect-ratio:16/10}
+}
+@media (max-width:560px){.cap{font-size:.72rem;padding:1.7rem .6rem .55rem}}
+
+/* Lightbox */
+.lb{border:0;padding:0;background:rgba(14,14,14,.97);max-width:100vw;max-height:100vh;width:100%;height:100%;color:var(--cream)}
+.lb::backdrop{background:rgba(10,10,10,.92)}
+.lb-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:1rem;padding:clamp(1rem,4vw,3rem)}
+.lb img{max-width:100%;max-height:76vh;width:auto;height:auto;object-fit:contain}
+.lb-cap{font-size:.86rem;color:var(--dim);text-align:center;margin:0}
+.lb-close{position:absolute;top:.8rem;right:.8rem;background:none;border:1px solid var(--brass);
+  color:var(--cream);font:inherit;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;padding:.5rem .9rem;cursor:pointer}
+.lb-close:hover{background:rgba(168,137,74,.2)}
+
+/* ══ 5. PROMISES — deep moss, numbers stacked ══════════ */
+.promise{background:var(--moss);padding:clamp(3.4rem,9vh,5.5rem) var(--gut)}
+.promise-inner{max-width:1100px;margin:0 auto;text-align:center}
+.promise h2{font-family:var(--body);font-weight:500;font-size:14px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--cream)}
+.fact{padding:80px 0}
+.num{display:block;font-family:var(--display);font-weight:300;color:var(--amber);
+  line-height:.8;font-size:clamp(80px,16vw,220px);font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+.fact b{display:block;font-family:var(--display);font-weight:300;
+  font-size:var(--display-accent);line-height:1.06;letter-spacing:-.02em;
+  color:var(--cream);margin-top:.35em}
+.fact span.why{display:block;margin:1.4rem auto 0;max-width:560px;font-size:18px;
+  line-height:1.7;color:rgba(245,240,232,.6)}
+.hair{width:120px;height:1px;background:var(--brass);margin:0 auto;border:0}
+@media (max-width:760px){
+  .fact{padding:52px 0}
+  .num{font-size:clamp(64px,20vw,160px)}
+  .fact span.why{font-size:16px;margin-top:1.1rem}
+}
+
+/* ══ 6. PROCESS — alternating, brass spine ═════════════ */
+.process{background:var(--cream);color:var(--charcoal);padding:clamp(3.6rem,10vh,6.5rem) var(--gut)}
+.process-inner{max-width:1240px;margin:0 auto}
+.process h2{font-family:var(--display);font-weight:300;font-size:var(--display-section);
+  letter-spacing:-.025em;line-height:.98;max-width:9em}
+.process h2 em{font-style:italic;color:var(--amber)}
+.rail{position:relative;margin:clamp(2.6rem,7vh,4.4rem) 0 0;padding:0;list-style:none}
+.rail::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;
+  background:var(--brass);transform:translateX(-.5px)}
+.stop{position:relative;display:grid;grid-template-columns:40fr 60fr;align-items:center;
+  gap:clamp(1rem,3vw,2.8rem);padding:60px 0}
+.stop::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;
+  background:var(--brass);border-radius:50%;transform:translate(-50%,-50%)}
+.stop-num{font-family:var(--display);font-weight:300;font-size:var(--display-mega);
+  line-height:.78;color:var(--brass);opacity:.2;letter-spacing:-.045em;
+  font-variant-numeric:tabular-nums;text-align:right;padding-right:clamp(1rem,3vw,2.8rem)}
+.stop-when{display:block;font-size:12px;letter-spacing:.17em;text-transform:uppercase;
+  color:var(--brass);margin-bottom:.5rem}
+.stop h3{font-family:var(--display);font-weight:300;font-size:var(--display-accent);
+  line-height:1.04;letter-spacing:-.02em;margin-bottom:.6rem}
+.stop p{margin:0;font-size:1rem;line-height:1.7;color:var(--ink-soft);max-width:480px}
+.stop:nth-child(even){grid-template-columns:60fr 40fr}
+.stop:nth-child(even) .stop-num{order:2;text-align:left;padding-right:0;padding-left:clamp(1rem,3vw,2.8rem)}
+.stop:nth-child(even) .stop-body{order:1}
+@media (max-width:900px){
+  .rail::before{left:3px;transform:none}
+  .stop,.stop:nth-child(even){grid-template-columns:1fr;gap:.2rem;padding:34px 0 34px 2rem}
+  .stop::after{left:3px;top:46px;transform:translateX(-50%)}
+  .stop:nth-child(even) .stop-num{order:0;text-align:left;padding-left:0}
+  .stop:nth-child(even) .stop-body{order:0}
+  .stop-num{text-align:left;padding-right:0;font-size:clamp(56px,16vw,96px);line-height:.9}
+  .stop h3{font-size:clamp(28px,7vw,40px)}
+  .stop p{font-size:.95rem}
+}
+
+/* ══ 7. PARTNERS — short dark breath ═══════════════════ */
+.partners{background:var(--charcoal);padding:52px var(--gut);text-align:center}
+.partners-inner{max-width:1100px;margin:0 auto}
+.partners p{margin:0 0 1.6rem;color:var(--brass);font-size:14px;font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase}
+.partners ul{list-style:none;display:flex;flex-wrap:wrap;align-items:center;
+  justify-content:center;gap:48px;margin:0;padding:0}
+.partners li{display:flex;align-items:center;justify-content:center;height:28px}
+.partners img{max-height:28px;width:auto;height:auto;object-fit:contain;
+  filter:grayscale(1) invert(1);mix-blend-mode:screen;opacity:.5}
+@media (max-width:760px){
+  .partners ul{gap:28px 32px}
+  .partners li{height:22px}
+  .partners img{max-height:22px}
+}
+
+/* ══ 8. REVIEWS — one at a time, warm sand ═════════════ */
+.says{background:var(--sand);color:var(--charcoal);
+  padding:clamp(3.4rem,9vh,6rem) var(--gut);min-height:60vh;display:flex;align-items:center}
+.says-inner{max-width:900px;margin:0 auto;width:100%;text-align:center;position:relative}
+.says h2{font-family:var(--body);font-weight:500;font-size:14px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--charcoal);margin-bottom:clamp(2rem,6vh,3.6rem)}
+.says-stage{position:relative;display:grid}
+.says-mark{position:absolute;left:50%;top:-.35em;transform:translateX(-50%);z-index:0;
+  font-family:var(--display);font-size:clamp(120px,20vw,300px);line-height:1;
+  color:var(--brass);opacity:.15;pointer-events:none;user-select:none}
+.slide{grid-area:1/1;position:relative;z-index:1;margin:0;align-self:center;
+  opacity:0;visibility:hidden;transition:opacity .6s ease}
+.slide.on{opacity:1;visibility:visible}
+.slide .pull{font-family:var(--display);font-style:italic;font-weight:300;
+  font-size:clamp(24px,4vw,44px);line-height:1.18;letter-spacing:-.015em;
+  max-width:720px;margin:0 auto .9rem}
+.slide .rest{max-width:720px;margin:0 auto;font-size:var(--read-large);
+  line-height:1.65;color:rgba(26,26,26,.72)}
+.slide .rest.solo{font-family:var(--display);font-style:italic;font-weight:300;
+  font-size:clamp(22px,3.2vw,34px);line-height:1.28;letter-spacing:-.01em;color:var(--charcoal)}
+.who{display:block;margin-top:1.6rem;font-size:14px;font-style:normal;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+.dots{display:flex;justify-content:center;gap:.7rem;margin:clamp(2rem,5vh,3rem) 0 0;padding:0;list-style:none}
+.dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;cursor:pointer;
+  background:rgba(168,137,74,.3);transition:background .25s}
+.dots button[aria-selected="true"]{background:var(--amber)}
+@media (max-width:560px){
+  .slide .pull{font-size:clamp(20px,5vw,36px)}
+  .slide .rest{font-size:17px}
+  .slide .rest.solo{font-size:clamp(19px,5vw,28px)}
+}
+
+/* ══ 9. CONTACT — headline left, form right ════════════ */
+.ask{background:var(--charcoal);padding:clamp(3.8rem,10vh,7rem) var(--gut) clamp(4.5rem,11vh,7rem)}
+.ask-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:45fr 55fr;gap:clamp(2rem,6vw,5rem)}
+.ask h2{font-family:var(--display);font-weight:300;font-size:var(--display-section);
+  letter-spacing:-.025em;line-height:.98;color:var(--cream)}
+.ask h2 em{font-style:italic;color:var(--amber)}
+.ask-lede{color:rgba(245,240,232,.6);max-width:40ch;font-size:1rem;margin:1.4rem 0 0}
+.field{margin-bottom:1.6rem}
+.field label{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(245,240,232,.55);margin-bottom:.35rem}
+.field input,.field select,.field textarea{
+  width:100%;padding:.55rem 0;background:transparent;color:#fff;
+  border:0;border-bottom:1px solid rgba(245,240,232,.2);border-radius:0;font:inherit;font-size:1rem}
+.field textarea{min-height:84px;resize:vertical}
+.field select{appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--amber) 50%),linear-gradient(135deg,var(--amber) 50%,transparent 50%);
+  background-position:calc(100% - 10px) 1.08rem,calc(100% - 5px) 1.08rem;
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:2rem}
+.field select option{background:var(--charcoal);color:var(--cream)}
+.field input:focus,.field select:focus,.field textarea:focus{border-bottom-color:var(--amber)}
+.field input::placeholder,.field textarea::placeholder{color:rgba(245,240,232,.34)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 1.4rem}
+.form-note{font-size:.82rem;color:rgba(245,240,232,.52);margin:1rem 0 0}
+.form-msg{margin:1rem 0 0;font-size:.9rem;min-height:1.4em}
+.form-msg.ok{color:var(--amber)}
+.form-msg.bad{color:#F0A3A3}
+.ask-contact{margin:clamp(2.4rem,6vh,3.4rem) 0 0;padding-top:1.6rem;
+  border-top:1px solid rgba(168,137,74,.28);
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:1.2rem 2rem}
+.ask-contact dt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+.ask-contact dd{margin:.35rem 0 0;color:rgba(245,240,232,.72);font-size:.88rem;
+  line-height:1.55;overflow-wrap:anywhere}
+.ask-contact dd a{text-decoration:none;border-bottom:1px solid rgba(168,137,74,.6)}
+.ask-contact dd a:hover{color:var(--amber)}
+@media (max-width:860px){
+  .ask-inner{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+}
+
+/* ══ 10. FOOTER — graphite, tight ══════════════════════ */
+.foot{background:var(--graphite);border-top:1px solid var(--brass);
+  padding:36px var(--gut) calc(18px + var(--bar))}
+.foot-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:1.4rem 2rem}
+.foot img.fl{width:180px;height:32px;margin-bottom:.9rem}
+.foot p,.foot address{font-size:.84rem;color:rgba(245,240,232,.68);font-style:normal;margin:0 0 .5rem;line-height:1.6}
+.foot a{text-decoration:none;border-bottom:1px solid rgba(168,137,74,.45)}
+.foot a:hover{color:var(--amber)}
+.foot h2{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--amber);
+  font-family:var(--body);font-weight:600;margin-bottom:.7rem}
+.foot ul{list-style:none;margin:0;padding:0;font-size:.84rem;line-height:1.5}
+.foot li{margin-bottom:.4rem}
+.foot-founders{display:flex;gap:.85rem;align-items:center;margin:.8rem 0 0}
+.foot-founders img{width:80px;height:80px;border-radius:50%;object-fit:cover;
+  object-position:50% 22%;filter:grayscale(1);flex:none}
+.foot-founders figcaption{font-size:.76rem;color:rgba(245,240,232,.5);line-height:1.5;margin:0}
+.foot-bar{max-width:1240px;margin:20px auto 0;padding-top:14px;
+  border-top:1px solid rgba(168,137,74,.2);font-size:.75rem;color:rgba(245,240,232,.4);
+  display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;justify-content:space-between}
+@media (max-width:760px){.foot-inner{grid-template-columns:1fr;gap:1.8rem}}
+
+/* ── Mobile call bar ──────────────────────────────────── */
+.callbar{display:none}
+@media (max-width:560px){
+  .callbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;
+    z-index:950;border-top:1px solid rgba(168,137,74,.4)}
+  .callbar a{display:flex;align-items:center;justify-content:center;gap:.45rem;
+    padding:.95rem .5rem;text-decoration:none;font-weight:600;font-size:.92rem}
+  .callbar .c1{background:var(--amber);color:var(--charcoal)}
+  .callbar .c2{background:var(--graphite);color:var(--cream)}
+}
+
+/* ── Reduced motion ───────────────────────────────────── */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;scroll-behavior:auto !important}
+  .scroll-progress{display:none}
+  .tile button:hover img{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="scroll-progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a href="#main" aria-label="DreamHouzz — home"><img src="img/logo-light.png" width="170" height="31" alt="DreamHouzz, Architecture and Interiors"></a>
+  <nav class="nav" aria-label="Primary">
+    <a class="hide-sm" href="#build">The build</a>
+    <a class="hide-sm" href="#work">Projects</a>
+    <a class="hide-sm" href="#process">Process</a>
+    <a href="#enquiry">Enquire</a>
+    <a class="call" href="tel:+917795749218">+91 77957 49218</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ═══ 1. HERO — split ═══════════════════════════════ -->
+<section class="hero">
+  <div class="hero-media">
+    <img class="hero-img" src="img/hero.webp" width="1800" height="1012" alt="A fitted modular kitchen in a Bangalore flat: white gloss shutters, dark granite worktop and a lit glass-front wall cabinet." fetchpriority="high" decoding="async">
+  </div>
+  <div class="hero-text">
+    <p class="hero-place eyebrow">JP Nagar, Bangalore</p>
+    <h1>Kitchens, wardrobes and full homes. <em>Built in Bangalore in 45 days.</em></h1>
+    <p class="hero-sub">Girish and Suresh have been drawing, making and fitting interiors out of JP Nagar 7th Phase for over a decade. Everything is cut in the factory, delivered to your flat and fitted by their own carpenters.</p>
+    <div><a class="btn btn-amber" href="tel:+917795749218">Call +91 77957 49218</a></div>
+  </div>
+</section>
+
+<!-- ═══ 2. WHAT THEY DO ═══════════════════════════════ -->
+<section class="statement" aria-labelledby="st-h">
+  <div class="statement-inner">
+    <h2 id="st-h">
+      <span class="eyebrow">End-to-end</span>
+      <span class="st-mega">interiors.</span>
+      <span class="st-accent">From the first sketch to the last handle.</span>
+    </h2>
+
+    <div class="svc-strip" tabindex="0" role="group" aria-label="What DreamHouzz builds — scroll sideways for more">
+      <figure class="svc">
+        <img src="img/p-srinivas-kitchen.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Fitted L-shaped kitchen with olive gloss shutters and a mosaic splashback.">
+        <span>Modular kitchens</span>
+      </figure>
+      <figure class="svc">
+        <img src="img/p-srinivas-wardrobe.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Openable wardrobe in walnut and white with long vertical handles.">
+        <span>Wardrobes</span>
+      </figure>
+      <figure class="svc">
+        <img src="img/p-sunil-tv.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Entertainment unit with white floating shelves against a stone-clad wall.">
+        <span>Entertainment units</span>
+      </figure>
+      <figure class="svc">
+        <img src="img/p-srinivas-living.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Living room with a low TV console and a perforated false ceiling.">
+        <span>Full home interiors</span>
+      </figure>
+    </div>
+
+    <p class="statement-note">Sliding, openable and walk-in wardrobes. TV units, bar units and crockery units. False ceilings. Residential and commercial, drawn and executed by the same team.</p>
+    <div class="statement-rule" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ═══ 3. THE 3D BUILD (signature) ═══════════════════ -->
+<section id="build" class="build-section" aria-label="How a DreamHouzz kitchen is assembled — interactive 3D build">
+  <div class="build-layout">
+
+    <div class="build-steps">
+      <h2 class="build-heading">A kitchen, assembled as you scroll.</h2>
+      <p class="build-lede">Five stages, in the order the fitters work. Pick a shutter finish and the whole run changes with it.</p>
+      <ol class="build-step-list">
+        <li class="build-step" data-step="0">
+          <span class="build-step-num">01</span>
+          <div><strong>Carcass</strong>
+          <p>Base and wall boxes fixed to the wall, levelled and lined up against your actual measurements.</p></div>
+        </li>
+        <li class="build-step" data-step="1">
+          <span class="build-step-num">02</span>
+          <div><strong>Countertop</strong>
+          <p>The granite worktop set over the base run, front edge squared and polished.</p></div>
+        </li>
+        <li class="build-step" data-step="2">
+          <span class="build-step-num">03</span>
+          <div><strong>Shutters</strong>
+          <p>Door fronts hung on every box on Hettich and Häfele hinges — in the finish you choose.</p></div>
+        </li>
+        <li class="build-step" data-step="3">
+          <span class="build-step-num">04</span>
+          <div><strong>Handles &amp; edges</strong>
+          <p>Handles fitted and a thin brass reveal run along the worktop edge.</p></div>
+        </li>
+        <li class="build-step" data-step="4">
+          <span class="build-step-num">05</span>
+          <div><strong>Lighting strip</strong>
+          <p>The under-cabinet line that makes the counter usable after dark.</p></div>
+        </li>
+      </ol>
+
+      <div class="finish-picker">
+        <span class="finish-label" id="finish-label">Shutter finish</span>
+        <button type="button" class="finish-btn active" data-finish="Warm oak" data-color="#C2A06B" style="--sw:#C2A06B" aria-pressed="true">Warm oak</button>
+        <button type="button" class="finish-btn" data-finish="Charcoal" data-color="#3A3A3A" style="--sw:#3A3A3A" aria-pressed="false">Charcoal</button>
+        <button type="button" class="finish-btn" data-finish="Marble white" data-color="#E8E4DF" style="--sw:#E8E4DF" aria-pressed="false">Marble white</button>
+        <button type="button" class="finish-btn" data-finish="Clove" data-color="#5C3D2E" style="--sw:#5C3D2E" aria-pressed="false">Clove</button>
+      </div>
+    </div>
+
+    <div class="build-canvas-wrap">
+      <canvas id="build-canvas" width="800" height="600" role="img" aria-label="Three-dimensional illustration of a kitchen run assembling in five stages: carcass boxes, granite countertop, shutter fronts, handles and brass edge, then the under-cabinet light strip."></canvas>
+      <div class="build-progress-rail" aria-hidden="true"><div class="build-progress-fill"></div></div>
+      <p class="build-canvas-note">3D illustration, not a project photo</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ 4. PROJECTS ═══════════════════════════════════ -->
+<section id="work" class="work" aria-labelledby="work-h">
+  <div class="work-inner">
+    <h2 id="work-h">Eleven homes, across Bangalore.</h2>
+    <p class="work-sub">Kanakapura Road, Indiranagar, Hebbal, Jayanagar, BTM Layout, JP Nagar. Tap any frame to open it.</p>
+
+    <div class="grid">
+      <figure class="tile"><button type="button" data-full="img/p-srinivas-kitchen.webp" data-cap="Mr. Srinivas · JP Nagar — the fitted kitchen run, olive gloss shutters over a white worktop">
+        <img src="img/p-srinivas-kitchen.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Fitted L-shaped kitchen with olive gloss shutters, white worktop, mosaic splashback and an under-cabinet light strip.">
+        <figcaption class="cap"><b>Mr. Srinivas</b> <span>· JP Nagar · kitchen</span></figcaption></button></figure>
+
+      <figure class="tile"><button type="button" data-full="img/p-srinivas-wardrobe.webp" data-cap="Mr. Srinivas · JP Nagar — openable wardrobe in walnut and white">
+        <img src="img/p-srinivas-wardrobe.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Openable wardrobe with walnut and white shutters and long vertical handles, fitted wall to wall.">
+        <figcaption class="cap"><b>Mr. Srinivas</b> <span>· JP Nagar · wardrobe</span></figcaption></button></figure>
+
+      <figure class="tile"><button type="button" data-full="img/p-srinivas-bedroom.webp" data-cap="Mr. Srinivas · JP Nagar — bedroom with cove-lit ceiling">
+        <img src="img/p-srinivas-bedroom.webp" width="800" height="800" loading="lazy" decoding="async" alt="Bedroom with a yellow bedspread, full-height curtains and a cove-lit false ceiling.">
+        <figcaption class="cap"><b>Mr. Srinivas</b> <span>· JP Nagar · master bedroom</span></figcaption></button></figure>
+
+      <figure class="tile"><button type="button" data-full="img/p-sunil-wardrobe.webp" data-cap="Mr. Sunil · JP Nagar 8th Phase — frosted-glass wardrobe shutters and a carved panel">
+        <img src="img/p-sunil-wardrobe.webp" width="700" height="933" loading="lazy" decoding="async" alt="Wardrobe run with frosted glass shutters beside a backlit carved jali panel.">
+        <figcaption class="cap"><b>Mr. Sunil</b> <span>· JP Nagar 8th Phase · wardrobe</span></figcaption></button></figure>
+
+      <figure class="tile"><button type="button" data-full="img/p-pooja.webp" data-cap="Pooja Singh · Concorde Epitome — bay window seat with drawers below and the wardrobe run beside it">
+        <img src="img/p-pooja.webp" width="700" height="933" loading="lazy" decoding="async" alt="Bedroom bay window converted into a cushioned seat with drawers underneath, next to a cream wardrobe run.">
+        <figcaption class="cap"><b>Pooja Singh</b> <span>· Concorde Epitome</span></figcaption></button></figure>
+
+      <figure class="tile"><button type="button" data-full="img/p-srinivas-living.webp" data-cap="Mr. Srinivas · JP Nagar — living room, TV unit and slatted screen">
+        <img src="img/p-srinivas-living.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Living room with a low TV console, perforated false ceiling with cove lighting and a slatted timber screen at the entrance.">
+        <figcaption class="cap"><b>Mr. Srinivas</b> <span>· JP Nagar · living room</span></figcaption></button></figure>
+
+      <figure class="tile"><button type="button" data-full="img/p-srinivas-sofa.webp" data-cap="Mr. Srinivas · JP Nagar — the finished living room, looking back to the foyer">
+        <img src="img/p-srinivas-sofa.webp" width="900" height="675" loading="lazy" decoding="async" alt="Cream L-shaped sofa and a low glass table in a finished living room.">
+        <figcaption class="cap"><b>Mr. Srinivas</b> <span>· JP Nagar · seating</span></figcaption></button></figure>
+
+      <figure class="tile"><button type="button" data-full="img/p-sunil-tv.webp" data-cap="Mr. Sunil · JP Nagar 8th Phase — entertainment unit on a stone-clad wall">
+        <img class="reveal-image" src="img/p-sunil-tv.webp" width="800" height="1067" loading="lazy" decoding="async" alt="Entertainment unit with white floating shelves and drawers against a warm stone-clad wall lit from behind.">
+        <figcaption class="cap"><b>Mr. Sunil</b> <span>· JP Nagar 8th Phase · TV wall</span></figcaption></button></figure>
+
+      <figure class="tile"><button type="button" data-full="img/p-srinivas-bed2.webp" data-cap="Mr. Srinivas · JP Nagar — sliding mirror wardrobe against a painted feature wall">
+        <img src="img/p-srinivas-bed2.webp" width="800" height="600" loading="lazy" decoding="async" alt="Bedroom with a sliding mirrored wardrobe, warm cove lighting and a hand-painted orange feature wall.">
+        <figcaption class="cap"><b>Mr. Srinivas</b> <span>· JP Nagar · second bedroom</span></figcaption></button></figure>
+
+      <figure class="tile"><span class="badge">Visualisation</span><button type="button" data-full="img/p-mahadevan.webp" data-cap="Mr. Mahadevan · Hebbal — hinged wardrobe and dresser design (3D visualisation)">
+        <img src="img/p-mahadevan.webp" width="800" height="450" loading="lazy" decoding="async" alt="Design visualisation of a hinged wardrobe with an open hanging bay, beside a dresser and round mirror.">
+        <figcaption class="cap"><b>Mr. Mahadevan</b> <span>· Hebbal</span></figcaption></button></figure>
+
+      <figure class="tile"><span class="badge">Visualisation</span><button type="button" data-full="img/p-sudarshan.webp" data-cap="Mr. Sudarshan · Jayanagar — kitchen and dining design (3D visualisation)">
+        <img src="img/p-sudarshan.webp" width="800" height="450" loading="lazy" decoding="async" alt="Design visualisation of a white and oak kitchen opening onto a dining table beside a garden window.">
+        <figcaption class="cap"><b>Mr. Sudarshan</b> <span>· Jayanagar</span></figcaption></button></figure>
+
+      <figure class="tile"><span class="badge">Visualisation</span><button type="button" data-full="img/p-mohan.webp" data-cap="Dr. K Mohan · Kanakapura Road — kitchen design (3D visualisation)">
+        <img src="img/p-mohan.webp" width="1000" height="562" loading="lazy" decoding="async" alt="Design visualisation of a grey and white modular kitchen with a marble splashback and a tall fridge unit.">
+        <figcaption class="cap"><b>Dr. K Mohan</b> <span>· Kanakapura Road</span></figcaption></button></figure>
+
+      <figure class="tile"><span class="badge">Visualisation</span><button type="button" data-full="img/p-jayakrishna.webp" data-cap="Mr. Jayakrishna · Indiranagar — living room design (3D visualisation)">
+        <img src="img/p-jayakrishna.webp" width="1000" height="562" loading="lazy" decoding="async" alt="Design visualisation of a living room with a timber-panelled feature wall, framed botanical prints and a day bed.">
+        <figcaption class="cap"><b>Mr. Jayakrishna</b> <span>· Indiranagar</span></figcaption></button></figure>
+
+      <figure class="tile"><span class="badge">Visualisation</span><button type="button" data-full="img/p-lakshmi-sliding.webp" data-cap="Mrs Lakshmi · Mantri Primus Reflection, Kanakapura — sliding wardrobe design (3D visualisation)">
+        <img src="img/p-lakshmi-sliding.webp" width="800" height="600" loading="lazy" decoding="async" alt="Design visualisation of a two-door sliding wardrobe in teak laminate against a patterned wall.">
+        <figcaption class="cap"><b>Mrs Lakshmi</b> <span>· Mantri Primus Reflection</span></figcaption></button></figure>
+
+      <figure class="tile"><span class="badge">Visualisation</span><button type="button" data-full="img/p-tv-unit.webp" data-cap="Entertainment unit design — TV wall with display niches (3D visualisation)">
+        <img src="img/p-tv-unit.webp" width="900" height="506" loading="lazy" decoding="async" alt="Design visualisation of a wall-mounted TV with a white display unit and open niches either side.">
+        <figcaption class="cap"><b>Entertainment unit</b> <span>· studio design</span></figcaption></button></figure>
+
+      <figure class="tile"><span class="badge">Visualisation</span><button type="button" data-full="img/p-vinayak.webp" data-cap="Mr. Vinayak · BTM Layout — dining and living design (3D visualisation)">
+        <img src="img/p-vinayak.webp" width="1000" height="562" loading="lazy" decoding="async" alt="Design visualisation of a dining table with black chairs under a pendant light, open to the living room.">
+        <figcaption class="cap"><b>Mr. Vinayak</b> <span>· BTM Layout</span></figcaption></button></figure>
+
+      <figure class="tile"><span class="badge">Visualisation</span><button type="button" data-full="img/p-lakshmi-brigade.webp" data-cap="Mrs Lakshmi · Brigade Palmeria — living and dining design (3D visualisation)">
+        <img src="img/p-lakshmi-brigade.webp" width="800" height="450" loading="lazy" decoding="async" alt="Design visualisation of a living and dining space with a slatted timber partition and pendant lights.">
+        <figcaption class="cap"><b>Mrs Lakshmi</b> <span>· Brigade Palmeria</span></figcaption></button></figure>
+    </div>
+
+    <p class="work-foot">Photographs are of finished DreamHouzz flats. Frames marked <em>visualisation</em> are the studio's own 3D drawings for that client rather than site photography.</p>
+  </div>
+</section>
+
+<dialog class="lb" id="lightbox" aria-label="Project photo">
+  <button type="button" class="lb-close" data-close>Close</button>
+  <div class="lb-inner">
+    <img id="lb-img" alt="" width="1200" height="800">
+    <p class="lb-cap" id="lb-cap"></p>
+  </div>
+</dialog>
+
+<!-- ═══ 5. PROMISES ═══════════════════════════════════ -->
+<section class="promise" aria-labelledby="pr-h">
+  <div class="promise-inner">
+    <h2 id="pr-h">What DreamHouzz puts in writing.</h2>
+
+    <div class="fact">
+      <span class="num" data-countup="45">45</span>
+      <b>days to installation</b>
+      <span class="why">From the signed design to a finished flat. Cutting happens in the factory while the site work runs, so the fitting itself is short.</span>
+    </div>
+
+    <hr class="hair">
+
+    <div class="fact">
+      <span class="num" data-countup="5">5</span>
+      <b>year warranty</b>
+      <span class="why">Every product carries a five-year warranty against manufacturing defects.</span>
+    </div>
+
+    <hr class="hair">
+
+    <div class="fact">
+      <span class="num" data-countup="0">0</span>
+      <b>cost for annual maintenance</b>
+      <span class="why">The annual maintenance contract is free, handled by their own service team. The first consultation is free too.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 6. PROCESS ════════════════════════════════════ -->
+<section id="process" class="process" aria-labelledby="pc-h">
+  <div class="process-inner">
+    <span class="reveal-line" aria-hidden="true"></span>
+    <h2 id="pc-h">Five stages, in <em>their</em> words.</h2>
+    <ol class="rail">
+      <li class="stop">
+        <span class="stop-num" aria-hidden="true">01</span>
+        <div class="stop-body">
+          <span class="stop-when">Stage one</span>
+          <h3>Meet &amp; discuss</h3>
+          <p>Face to face. They work out your tastes, your sense of style and how you want the home to run — then the scope and the budget.</p>
+        </div>
+      </li>
+      <li class="stop">
+        <span class="stop-num" aria-hidden="true">02</span>
+        <div class="stop-body">
+          <span class="stop-when">Stage two</span>
+          <h3>Design &amp; agree</h3>
+          <p>Concepts drawn in 3D from your floor plan. The designer and project manager then visit the flat to take actual measurements before anything is released to the factory.</p>
+        </div>
+      </li>
+      <li class="stop">
+        <span class="stop-num" aria-hidden="true">03</span>
+        <div class="stop-body">
+          <span class="stop-when">Stage three</span>
+          <h3>Production</h3>
+          <p>Automated, precision cutting under their own factory managers and supervisors. The run is scheduled on a date agreed with you.</p>
+        </div>
+      </li>
+      <li class="stop">
+        <span class="stop-num" aria-hidden="true">04</span>
+        <div class="stop-body">
+          <span class="stop-when">Stage four</span>
+          <h3>Installation</h3>
+          <p>Site work is finished before the factory-made pieces arrive. Once they land, their own skilled carpenters fit them.</p>
+        </div>
+      </li>
+      <li class="stop">
+        <span class="stop-num" aria-hidden="true">05</span>
+        <div class="stop-body">
+          <span class="stop-when">Stage five</span>
+          <h3>After care</h3>
+          <p>Final checks before handover, then a free annual maintenance service with their dedicated service team.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══ 7. PARTNERS ═══════════════════════════════════ -->
+<section class="partners" aria-labelledby="pt-h">
+  <div class="partners-inner">
+    <p id="pt-h">Hardware &amp; surfaces</p>
+    <ul>
+      <li><img src="img/partner-hettich.webp" width="40" height="28" loading="lazy" decoding="async" alt="Hettich"></li>
+      <li><img src="img/partner-hafele.webp" width="125" height="28" loading="lazy" decoding="async" alt="Häfele"></li>
+      <li><img src="img/partner-ebco.webp" width="42" height="28" loading="lazy" decoding="async" alt="Ebco"></li>
+      <li><img src="img/partner-merino.webp" width="55" height="28" loading="lazy" decoding="async" alt="Merino Laminates"></li>
+      <li><img src="img/partner-aristo.webp" width="63" height="28" loading="lazy" decoding="async" alt="Aristo India"></li>
+      <li><img src="img/partner-greenlam.webp" width="83" height="28" loading="lazy" decoding="async" alt="Greenlam Laminates"></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══ 8. REVIEWS ════════════════════════════════════ -->
+<section class="says" aria-labelledby="sy-h">
+  <div class="says-inner">
+    <h2 id="sy-h">Four clients, in their own words.</h2>
+    <div class="says-stage">
+      <span class="says-mark" aria-hidden="true">&ldquo;</span>
+      <blockquote class="slide on" id="rv-1" role="tabpanel" aria-hidden="false">
+        <p class="pull">“We enjoyed the process of seeing our dream home take shape.”</p>
+        <p class="rest">“We were on the look-out for an ideal interior designing firm that could understand and translate our requirements aesthetically and functionally. Dreamhouzz was suggested by a family friend who had got their apartment interiors done through them. Post initial discussions with the Dreamhouzz team, we were more than convinced that we had made the right choice in entrusting our home to them. Hassle-free execution, on-time delivery, visually superior and appealing modern designs are what stood out for me.”</p>
+        <cite class="who">Mr. Jagadeesh — DSP</cite>
+      </blockquote>
+      <blockquote class="slide" id="rv-2" role="tabpanel" aria-hidden="true">
+        <p class="pull">“A bunch of visual experts, I must say.”</p>
+        <p class="rest">“Architect, Girish and his team made our home interiors so cozy, interesting and elegant that was precisely the brief I had given to them! We wanted lively interactive spaces, useful corners, custom designs for furnishings and wall accessories, kitchen and wardrobe to stand out, at the same time be convenient to use. I would rate them very high on the quality of craftsmanship, design panache and contemporary look.”</p>
+        <cite class="who">Mr. Kumar swamy — Hebbal</cite>
+      </blockquote>
+      <blockquote class="slide" id="rv-3" role="tabpanel" aria-hidden="true">
+        <p class="rest solo">“We wanted a modern and contemporary home and the team at Dreamhouzz did a marvellous job designing and executing it to perfection. It was a pleasant experience interacting with the team, they ensured all our requirements were clearly understood and designed a beautiful space for us. Will surely recommend them to others.”</p>
+        <cite class="who">Mr. Sunil — JP Nagar</cite>
+      </blockquote>
+      <blockquote class="slide" id="rv-4" role="tabpanel" aria-hidden="true">
+        <p class="rest solo">“We had a tight schedule and I am extremely happy they had the option to make it without compromising on the quality. It was absolutely hassle-free since the design and till the delivery and I am happy I picked Dreamhouzz for my dream home.”</p>
+        <cite class="who">Mr. Sourav — Concorde Epitome</cite>
+      </blockquote>
+    </div>
+    <ul class="dots" role="tablist" aria-label="Choose a review"></ul>
+  </div>
+</section>
+
+<!-- ═══ 9. ENQUIRY ════════════════════════════════════ -->
+<section id="enquiry" class="ask" aria-labelledby="as-h">
+  <div class="ask-inner">
+    <div>
+      <span class="reveal-line" aria-hidden="true"></span>
+      <h2 id="as-h">Tell them what you're <em>building</em>.</h2>
+      <p class="ask-lede">A flat, one kitchen, or a single wardrobe — send the basics and Girish or Suresh will call you back. The first consultation costs nothing.</p>
+    </div>
+
+    <div>
+      <form id="enquiry-form" novalidate>
+        <div class="two">
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10 digits" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-service">What do you need?</label>
+          <select id="f-service" name="service">
+            <option>Modular kitchen</option>
+            <option>Wardrobe</option>
+            <option>Entertainment unit</option>
+            <option>Full home interiors</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-message">Anything else worth knowing</label>
+          <textarea id="f-message" name="message" placeholder="Flat size, area, when you need it done"></textarea>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="f-company">Company</label><input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="finish" id="f-finish" value="Warm oak">
+        <input type="hidden" name="page" id="f-page" value="">
+        <button class="btn btn-amber" type="submit">Send enquiry</button>
+        <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+        <p class="form-note">Or just call <a href="tel:+917795749218" style="color:var(--amber);text-decoration:none;border-bottom:1px solid rgba(212,168,67,.5)">+91 77957 49218</a> — 08:00 to 18:00.</p>
+      </form>
+
+      <dl class="ask-contact">
+        <div><dt>Studio</dt>
+        <dd>No 641, 1st floor, 1st cross,<br>RBI Layout, JP Nagar 7th Phase,<br>Bangalore 560078</dd></div>
+        <div><dt>Phone</dt>
+        <dd><a href="tel:+917795749218">+91 77957 49218</a></dd></div>
+        <div><dt>Email</dt>
+        <dd><a href="mailto:contact@dreamhouzz.co.in">contact@dreamhouzz.co.in</a></dd></div>
+        <div><dt>Hours</dt>
+        <dd>08:00 – 18:00</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══ 10. FOOTER ════════════════════════════════════ -->
+<footer class="foot">
+  <div class="foot-inner">
+    <div>
+      <img class="fl" src="img/logo-light.png" width="180" height="32" alt="DreamHouzz, Architecture and Interiors">
+      <p>Architecture &amp; interiors, designed and built out of JP Nagar 7th Phase, Bangalore.</p>
+      <figure class="foot-founders">
+        <img src="img/team.webp" width="80" height="80" loading="lazy" decoding="async" alt="Girish and Suresh, the two brothers who founded DreamHouzz.">
+        <figcaption>Girish and Suresh — brothers, founders, and the two people who will turn up for the first meeting.</figcaption>
+      </figure>
+    </div>
+    <div>
+      <h2>Visit</h2>
+      <address>No 641, 1st floor, 1st cross,<br>RBI Layout, JP Nagar 7th Phase,<br>Bangalore 560078</address>
+      <p><a href="https://www.google.com/maps/search/?api=1&amp;query=DreamHouzz%2C%20RBI%20Layout%2C%20JP%20Nagar%207th%20Phase%2C%20Bangalore%20560078" target="_blank" rel="noopener">Open in Google Maps</a></p>
+    </div>
+    <div>
+      <h2>Reach</h2>
+      <ul>
+        <li><a href="tel:+917795749218">+91 77957 49218</a></li>
+        <li><a href="mailto:contact@dreamhouzz.co.in">contact@dreamhouzz.co.in</a></li>
+        <li><a href="https://www.facebook.com/DreamHouzzInteriors" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.instagram.com/dreamhouzzinteriors/" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <span>© 2024 DreamHouzz</span>
+    <span>Interior design · Modular kitchen · Wardrobe · Entertainment unit</span>
+  </div>
+</footer>
+
+<nav class="callbar" aria-label="Quick contact">
+  <a class="c1" href="tel:+917795749218">Call now</a>
+  <a class="c2" href="#enquiry">Send details</a>
+</nav>
+
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  var FORM_ENDPOINT = 'PASTE_APPS_SCRIPT_WEB_APP_URL_HERE';
+  var mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reducedMotion = mqReduce.matches;
+  var isPhone = window.matchMedia('(pointer: coarse)').matches;
+  var hasGsap = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+  if (hasGsap) gsap.registerPlugin(ScrollTrigger);
+
+  // A pinned section lives inside a GSAP .pin-spacer. Scrolling to the section
+  // itself chases a moving target and flies through the pin at speed, which the
+  // browser records as a layout shift. Aim just above the spacer instead.
+  function anchorStop(target) {
+    var spacer = target.closest ? target.closest('.pin-spacer') : null;
+    var el = spacer || target;
+    var header = document.querySelector('.top');
+    var clear = spacer ? 2 : (header ? header.offsetHeight - 1 : 0);
+    return window.scrollY + el.getBoundingClientRect().top - clear;
+  }
+
+  // ── 1. Lenis smooth scroll (desktop only, phone OFF) ──────────────
+  (function initLenis() {
+    if (isPhone || reducedMotion || typeof Lenis === 'undefined' || !hasGsap) return;
+    var lenis = new Lenis({
+      duration: 1.2,
+      easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+      orientation: 'vertical',
+      smoothWheel: true
+    });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var t = document.querySelector(a.getAttribute('href'));
+        if (!t) return;
+        e.preventDefault();
+        lenis.scrollTo(anchorStop(t));
+      });
+    });
+    ScrollTrigger.refresh();
+  })();
+
+  // ── Anchor links without Lenis: scroll gradually, never a hard jump ──
+  (function initPlainAnchors() {
+    if (!isPhone && !reducedMotion && typeof Lenis !== 'undefined' && hasGsap) return; // Lenis handles these
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var t = document.querySelector(a.getAttribute('href'));
+        if (!t) return;
+        e.preventDefault();
+        window.scrollTo({ top: anchorStop(t), behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
+    });
+  })();
+
+  // ── 2. Three.js 3D kitchen build (THE SIGNATURE PIECE) ────────────
+  (function init3DBuild() {
+    var canvas = document.getElementById('build-canvas');
+    if (!canvas || typeof THREE === 'undefined') return;
+
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !isPhone, alpha: true });
+    renderer.setPixelRatio(isPhone ? 1 : Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+    renderer.shadowMap.enabled = !isPhone;
+
+    var scene = new THREE.Scene();
+
+    // ── Camera ──
+    var camera = new THREE.PerspectiveCamera(35, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
+    camera.position.set(4.5, 3.2, 5.5);
+    camera.lookAt(0.5, 0.8, -0.3);
+
+    // Auto-fit: the specified angle is kept exactly; only the distance along it
+    // moves, so the run fills the frame at any canvas aspect instead of being
+    // cropped on a phone or lost in the middle on a desktop. Walls are excluded
+    // from the fit on purpose so they bleed off frame.
+    var camTarget = new THREE.Vector3(0.5, 0.8, -0.3);
+    var camDir = new THREE.Vector3(4.0, 2.4, 5.8);
+    var baseDist = camDir.length();
+    camDir.normalize();
+    var corners = [];
+    [-1.19, 1.87].forEach(function (x) {
+      [0, 2.16].forEach(function (y) {
+        [-1.17, 0.32].forEach(function (z) { corners.push(new THREE.Vector3(x, y, z)); });
+      });
+    });
+    function fitCamera() {
+      var d = baseDist;
+      for (var k = 0; k < 26; k++) {
+        camera.position.copy(camTarget).addScaledVector(camDir, d);
+        camera.lookAt(camTarget);
+        camera.updateMatrixWorld(true);
+        camera.updateProjectionMatrix();
+        var worst = 0;
+        for (var n = 0; n < corners.length; n++) {
+          var v = corners[n].clone().project(camera);
+          worst = Math.max(worst, Math.abs(v.x), Math.abs(v.y));
+        }
+        if (worst > 0.9) { d *= 1.04; }
+        else if (worst < 0.82 && d > baseDist * 0.62) { d *= 0.97; }
+        else { break; }
+      }
+    }
+    fitCamera();
+
+    // ── Lights ──
+    scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+    var directional = new THREE.DirectionalLight(0xffffff, 0.8);
+    directional.position.set(5, 8, 5);
+    if (!isPhone) { directional.castShadow = true; }
+    scene.add(directional);
+    // Fill from the left to soften shadows
+    var fill = new THREE.DirectionalLight(0xffffff, 0.3);
+    fill.position.set(-3, 4, 2);
+    scene.add(fill);
+
+    // ── Materials — colours from DIRECTION.md §10 ──
+    var materials = {
+      carcass:    new THREE.MeshStandardMaterial({ color: 0xD2C4B0, roughness: 0.9 }),
+      countertop: new THREE.MeshStandardMaterial({ color: 0x2E2B28, roughness: 0.25, metalness: 0.08 }),
+      shutter:    new THREE.MeshStandardMaterial({ color: 0xC2A06B, roughness: 0.7 }),
+      handle:     new THREE.MeshStandardMaterial({ color: 0xC9A86C, roughness: 0.3, metalness: 0.8 }),
+      light:      new THREE.MeshStandardMaterial({ color: 0xFFF4E0, emissive: 0xFFF4E0, emissiveIntensity: 0.5 })
+    };
+
+    // ── Helpers ──
+    function makeBox(w, h, d, mat) {
+      return new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    }
+    function makeCylinder(rTop, rBot, h, mat, segs) {
+      return new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, h, segs || 16), mat);
+    }
+
+    // ── Geometry — L-shaped modular kitchen ──
+    var groups = [];   // [0] carcass [1] countertop [2] shutters [3] handles [4] lights
+    var i, d;
+
+    // ── Step 0: carcass — 4 base units, corner unit, side unit, 3 wall units, kick plate
+    var carcassGroup = new THREE.Group();
+    var baseW = 0.58, baseH = 0.78, baseD = 0.56;
+    for (i = 0; i < 4; i++) {
+      var cab = makeBox(baseW, baseH, baseD, materials.carcass);
+      cab.position.set(-0.9 + i * 0.62, 0.49, 0);
+      if (!isPhone) cab.castShadow = true;
+      carcassGroup.add(cab);
+    }
+    var corner = makeBox(0.58, baseH, 0.58, materials.carcass);
+    corner.position.set(-0.9 + 4 * 0.62, 0.49, -0.3);
+    if (!isPhone) corner.castShadow = true;
+    carcassGroup.add(corner);
+
+    var sideCab = makeBox(baseD, baseH, 0.58, materials.carcass);
+    sideCab.position.set(-0.9 + 4 * 0.62 + 0.01, 0.49, -0.88);
+    if (!isPhone) sideCab.castShadow = true;
+    carcassGroup.add(sideCab);
+
+    var wallW = 0.58, wallH = 0.52, wallD = 0.32;
+    for (i = 0; i < 3; i++) {
+      var wCab = makeBox(wallW, wallH, wallD, materials.carcass);
+      wCab.position.set(-0.9 + (i + 0.5) * 0.62, 1.66, -0.134);
+      carcassGroup.add(wCab);
+    }
+
+    var kickMat = new THREE.MeshStandardMaterial({ color: 0x1A1A1A, roughness: 0.95 });
+    var kick = makeBox(2.52, 0.08, 0.02, kickMat);
+    kick.position.set(0.33, 0.04, 0.28);
+    carcassGroup.add(kick);
+    var kickSide = makeBox(0.02, 0.08, 1.16, kickMat);
+    kickSide.position.set(1.59, 0.04, -0.3);
+    carcassGroup.add(kickSide);
+
+    carcassGroup.visible = false;
+    scene.add(carcassGroup);
+    groups.push(carcassGroup);
+
+    // ── Step 1: countertop — L-shaped granite, sink basin, backsplash
+    var countertopGroup = new THREE.Group();
+    var slabBack = makeBox(2.62, 0.035, 0.62, materials.countertop);
+    slabBack.position.set(0.33, 0.9, -0.01);
+    if (!isPhone) slabBack.castShadow = true;
+    countertopGroup.add(slabBack);
+
+    var slabSide = makeBox(0.62, 0.035, 0.68, materials.countertop);
+    slabSide.position.set(1.58, 0.9, -0.6);
+    if (!isPhone) slabSide.castShadow = true;
+    countertopGroup.add(slabSide);
+
+    var sinkMat = new THREE.MeshStandardMaterial({ color: 0x1A1817, roughness: 0.15, metalness: 0.3 });
+    var sink = makeBox(0.44, 0.03, 0.36, sinkMat);
+    sink.position.set(-0.28, 0.885, -0.02);
+    countertopGroup.add(sink);
+    var sinkWell = makeBox(0.4, 0.14, 0.32, sinkMat);
+    sinkWell.position.set(-0.28, 0.81, -0.02);
+    countertopGroup.add(sinkWell);
+
+    var backsplashMat = new THREE.MeshStandardMaterial({ color: 0xE8E4DF, roughness: 0.4 });
+    var backsplash = makeBox(2.56, 0.52, 0.012, backsplashMat);
+    backsplash.position.set(0.33, 1.18, -0.3);
+    countertopGroup.add(backsplash);
+
+    countertopGroup.visible = false;
+    scene.add(countertopGroup);
+    groups.push(countertopGroup);
+
+    // ── Step 2: shutters — doors, lift-ups, drawer fronts
+    var shutterGroup = new THREE.Group();
+    for (i = 0; i < 4; i++) {
+      for (d = 0; d < 2; d++) {
+        var door = makeBox(0.27, 0.72, 0.018, materials.shutter);
+        door.position.set(-0.9 + i * 0.62 + (d - 0.5) * 0.29, 0.46, 0.29);
+        shutterGroup.add(door);
+      }
+    }
+    var cornerDoor = makeBox(0.52, 0.72, 0.018, materials.shutter);
+    cornerDoor.position.set(1.58, 0.46, -0.01);
+    shutterGroup.add(cornerDoor);
+
+    for (d = 0; d < 2; d++) {
+      var sDoor = makeBox(0.25, 0.72, 0.018, materials.shutter);
+      sDoor.position.set(1.58 + (d - 0.5) * 0.01, 0.46, -0.88 + (d * 0.3));
+      sDoor.rotation.y = Math.PI / 2;
+      shutterGroup.add(sDoor);
+    }
+    for (i = 0; i < 3; i++) {
+      var lift = makeBox(0.54, 0.48, 0.018, materials.shutter);
+      lift.position.set(-0.9 + (i + 0.5) * 0.62, 1.66, 0.035);
+      shutterGroup.add(lift);
+    }
+    for (var row = 0; row < 2; row++) {
+      var drawer = makeBox(0.54, 0.33, 0.02, materials.shutter);
+      drawer.position.set(-0.28, 0.17 + row * 0.38, 0.295);
+      shutterGroup.add(drawer);
+    }
+
+    shutterGroup.visible = false;
+    scene.add(shutterGroup);
+    groups.push(shutterGroup);
+
+    // ── Step 3: handles + the brass reveal line (the motif, in 3D)
+    var handleGroup = new THREE.Group();
+    for (i = 0; i < 4; i++) {
+      for (d = 0; d < 2; d++) {
+        var h = makeCylinder(0.008, 0.008, 0.1, materials.handle);
+        h.position.set(-0.9 + i * 0.62 + (d - 0.5) * 0.29 + 0.1, 0.56, 0.305);
+        handleGroup.add(h);
+      }
+    }
+    for (i = 0; i < 3; i++) {
+      var wh = makeCylinder(0.006, 0.006, 0.18, materials.handle);
+      wh.rotation.z = Math.PI / 2;
+      wh.position.set(-0.9 + (i + 0.5) * 0.62, 1.42, 0.051);
+      handleGroup.add(wh);
+    }
+    for (row = 0; row < 2; row++) {
+      var dp = makeCylinder(0.006, 0.006, 0.12, materials.handle);
+      dp.rotation.z = Math.PI / 2;
+      dp.position.set(-0.28, 0.17 + row * 0.38, 0.31);
+      handleGroup.add(dp);
+    }
+    var reveal = makeBox(2.56, 0.006, 0.006, materials.handle);
+    reveal.position.set(0.33, 0.918, 0.3);
+    handleGroup.add(reveal);
+    var revealSide = makeBox(0.006, 0.006, 0.68, materials.handle);
+    revealSide.position.set(1.59, 0.918, -0.6);
+    handleGroup.add(revealSide);
+    var tick = makeBox(0.012, 0.006, 0.012, materials.handle);
+    tick.position.set(1.59, 0.918, 0.0);
+    handleGroup.add(tick);
+
+    handleGroup.visible = false;
+    scene.add(handleGroup);
+    groups.push(handleGroup);
+
+    // ── Step 4: under-cabinet lighting + chimney hood
+    var lightGroup = new THREE.Group();
+    var strip = makeBox(1.86, 0.012, 0.012, materials.light);
+    strip.position.set(0.02, 1.39, 0.02);
+    lightGroup.add(strip);
+    var underLight = new THREE.PointLight(0xFFF4E0, 0.6, 2.5);
+    underLight.position.set(0.02, 1.3, 0.14);
+    lightGroup.add(underLight);
+
+    var hoodMat = new THREE.MeshStandardMaterial({ color: 0x3A3A3A, roughness: 0.3, metalness: 0.6 });
+    var hoodBody = makeBox(0.56, 0.3, 0.38, hoodMat);
+    hoodBody.position.set(1.24, 1.65, -0.16);
+    lightGroup.add(hoodBody);
+    var duct = makeBox(0.28, 0.35, 0.22, hoodMat);
+    duct.position.set(1.24, 1.98, -0.24);
+    lightGroup.add(duct);
+
+    lightGroup.visible = false;
+    scene.add(lightGroup);
+    groups.push(lightGroup);
+
+    // ── Floor ──
+    var floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(16, 16),
+      new THREE.MeshStandardMaterial({ color: 0x8B8178, roughness: 0.9 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    // ── Walls — context, so the run doesn't float ──
+    var wallMat = new THREE.MeshStandardMaterial({ color: 0xF5F0E8, roughness: 0.95 });
+    // Sized to stop at the corner: a full-width back wall at this camera angle
+    // sits between the lens and the side run and hides half the L.
+    var backWall = makeBox(3.15, 2.8, 0.05, wallMat);
+    backWall.position.set(-0.125, 1.4, -0.35);
+    scene.add(backWall);
+    // The side run sits in a nook behind the back wall's right edge; the side
+    // wall closes that nook from behind, where it never masks the L.
+    var sideWall = makeBox(1.35, 2.8, 0.05, wallMat);
+    sideWall.position.set(1.95, 1.4, -1.2);
+    scene.add(sideWall);
+
+    function render() { renderer.render(scene, camera); }
+
+    var currentStep = -2;
+    var stepEls = document.querySelectorAll('.build-step');
+    function showUpToStep(step) {
+      if (step === currentStep) return;
+      currentStep = step;
+      groups.forEach(function (g, n) { g.visible = n <= step; });
+      stepEls.forEach(function (el, n) { el.classList.toggle('active', n <= step); });
+      render();
+    }
+
+    function resize() {
+      var w = canvas.clientWidth, h = canvas.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      fitCamera();
+      render();
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // Finish picker — also feeds the enquiry form
+    var finishField = document.getElementById('f-finish');
+    document.querySelectorAll('.finish-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.finish-btn').forEach(function (b) {
+          b.classList.remove('active'); b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('active'); btn.setAttribute('aria-pressed', 'true');
+        materials.shutter.color.setHex(parseInt(btn.dataset.color.replace('#', ''), 16));
+        if (finishField) finishField.value = btn.dataset.finish;
+        render();
+      });
+    });
+
+    // Reduced motion: final state, no scrubbing
+    if (reducedMotion || !hasGsap) {
+      showUpToStep(groups.length - 1);
+      var railFill = document.querySelector('.build-progress-fill');
+      if (railFill) railFill.style.height = '100%';
+      return;
+    }
+
+    showUpToStep(-1);
+
+    ScrollTrigger.create({
+      trigger: '#build',
+      start: 'top top',
+      end: isPhone ? '+=240%' : '+=300%',
+      pin: true,
+      pinSpacing: true,
+      scrub: 1,
+      // pinType 'transform' instead of the default 'fixed': switching the section
+      // from static to position:fixed is recorded as a full-viewport layout shift
+      // even though nothing visibly moves. Translating it keeps CLS at zero.
+      pinType: 'transform',
+      invalidateOnRefresh: true,
+      onRefresh: resize,
+      onUpdate: function (self) {
+        var p = self.progress;
+        var step = Math.min(Math.floor(p * groups.length), groups.length - 1);
+        showUpToStep(step);
+        var f = document.querySelector('.build-progress-fill');
+        if (f) f.style.height = (p * 100) + '%';
+      }
+    });
+  })();
+
+  // ── 3. Heading reveals (h2 only) ──────────────────────────────────
+  (function initHeadingReveals() {
+    if (reducedMotion || !hasGsap) return;
+    gsap.utils.toArray('h2').forEach(function (heading) {
+      if (heading.closest('.foot')) return;
+      gsap.from(heading, {
+        y: 40, opacity: 0, duration: 0.8, ease: 'power2.out',
+        scrollTrigger: { trigger: heading, start: 'top 85%', once: true }
+      });
+    });
+  })();
+
+  // ── 4. Number count-ups (real numbers only) ───────────────────────
+  (function initCountUps() {
+    if (reducedMotion) return;   // real value already in the HTML
+    function countUp(el, target, decimals) {
+      var io = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect();
+        var duration = 1500, start = performance.now();
+        (function step(now) {
+          var p = Math.min((now - start) / duration, 1);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = decimals ? (target * eased).toFixed(decimals) : Math.round(target * eased);
+          if (p < 1) requestAnimationFrame(step);
+        })(performance.now());
+      }, { threshold: 0.5 });
+      io.observe(el);
+    }
+    document.querySelectorAll('[data-countup]').forEach(function (el) {
+      var target = parseFloat(el.dataset.countup);
+      if (!target) return;                      // 0 has nowhere to count from
+      countUp(el, target, parseInt(el.dataset.decimals || '0', 10));
+    });
+  })();
+
+  // ── 5. Clip-path photo reveal (ONE image) ─────────────────────────
+  (function initClipReveal() {
+    var img = document.querySelector('.reveal-image');
+    if (!img || reducedMotion || !hasGsap) return;
+    gsap.from(img, {
+      clipPath: 'inset(0 100% 0 0)',
+      duration: 1.2, ease: 'power2.inOut',
+      scrollTrigger: { trigger: img, start: 'top 80%', once: true }
+    });
+  })();
+
+  // ── 6. Scroll progress bar (desktop only) ─────────────────────────
+  (function initScrollProgress() {
+    if (isPhone || reducedMotion || !hasGsap) return;
+    gsap.to('.scroll-progress', {
+      width: '100%', ease: 'none',
+      scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: true }
+    });
+  })();
+
+  // ── 7. Header shrink (desktop only) ───────────────────────────────
+  (function initHeaderShrink() {
+    if (isPhone || !hasGsap) return;
+    var header = document.querySelector('header');
+    ScrollTrigger.create({
+      start: 'top -80',
+      onUpdate: function () { header.classList.toggle('scrolled', window.scrollY > 80); }
+    });
+  })();
+
+  // ── Gallery lightbox (the interactive beat after the pinned section)
+  (function initLightbox() {
+    var dlg = document.getElementById('lightbox');
+    if (!dlg || !dlg.showModal) return;
+    var img = document.getElementById('lb-img');
+    var cap = document.getElementById('lb-cap');
+    var last = null;
+    document.querySelectorAll('.tile button').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        last = btn;
+        var src = btn.dataset.full;
+        var inner = btn.querySelector('img');
+        img.src = src;
+        img.width = inner.width; img.height = inner.height;
+        img.alt = inner.alt;
+        cap.textContent = btn.dataset.cap;
+        dlg.showModal();
+      });
+    });
+    dlg.querySelector('[data-close]').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function () { if (last) last.focus(); img.removeAttribute('src'); });
+  })();
+
+  // ── Header height -> --hdr (keeps the hero exactly one screen) ────
+  (function initHeaderVar() {
+    var header = document.querySelector('.top');
+    if (!header) return;
+    function set() {
+      document.documentElement.style.setProperty('--hdr', Math.round(header.offsetHeight) + 'px');
+    }
+    set();
+    window.addEventListener('resize', set);
+  })();
+
+  // ── Mobile call bar: stay on the visible bottom edge ──────────────
+  (function initCallBar() {
+    var bar = document.querySelector('.callbar');
+    if (!bar) return;
+    function place() {
+      var h = bar.offsetHeight || 0;
+      document.documentElement.style.setProperty('--bar', h + 'px');
+      if (window.visualViewport) {
+        var vv = window.visualViewport;
+        var gap = window.innerHeight - (vv.height + vv.offsetTop);
+        bar.style.transform = 'translateY(' + (-Math.max(0, gap)) + 'px)';
+      }
+    }
+    place();
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', place);
+      window.visualViewport.addEventListener('scroll', place);
+    }
+    window.addEventListener('orientationchange', place);
+  })();
+
+  // ── Enquiry form ──────────────────────────────────────────────────
+  (function initForm() {
+    var form = document.getElementById('enquiry-form');
+    if (!form) return;
+    var msg = document.getElementById('form-msg');
+    var pageField = document.getElementById('f-page');
+    if (pageField) pageField.value = location.href;
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = form.name.value.trim();
+      var phone = form.phone.value.replace(/\D/g, '');
+      msg.className = 'form-msg';
+      if (!name) { msg.classList.add('bad'); msg.textContent = 'Please add your name.'; form.name.focus(); return; }
+      if (phone.length < 10) { msg.classList.add('bad'); msg.textContent = 'Please add a 10-digit phone number.'; form.phone.focus(); return; }
+
+      if (!/^https?:/.test(FORM_ENDPOINT)) {
+        msg.classList.add('bad');
+        msg.textContent = 'The form is not connected yet — please call +91 77957 49218.';
+        return;
+      }
+      msg.textContent = 'Sending…';
+      fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', body: new FormData(form) })
+        .then(function () {
+          form.reset();
+          if (pageField) pageField.value = location.href;
+          msg.className = 'form-msg ok';
+          msg.textContent = 'Sent. Girish or Suresh will call you back.';
+        })
+        .catch(function () {
+          msg.className = 'form-msg bad';
+          msg.textContent = 'That did not go through. Please call +91 77957 49218.';
+        });
+    });
+  })();
+
+  // ── Reviews: one at a time, dots, 6s auto-advance ─────────────────
+  (function initReviews() {
+    var stage = document.querySelector('.says-stage');
+    var dots = document.querySelector('.dots');
+    if (!stage || !dots) return;
+    var slides = Array.prototype.slice.call(stage.querySelectorAll('.slide'));
+    if (slides.length < 2) return;
+    var i = 0, timer = null;
+
+    slides.forEach(function (s, n) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-controls', s.id);
+      b.setAttribute('aria-selected', n === 0 ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Review ' + (n + 1) + ' of ' + slides.length);
+      b.addEventListener('click', function () { stop(); show(n); });
+      li.appendChild(b);
+      dots.appendChild(li);
+    });
+    var btns = Array.prototype.slice.call(dots.querySelectorAll('button'));
+
+    function show(n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach(function (s, k) {
+        s.classList.toggle('on', k === i);
+        s.setAttribute('aria-hidden', k === i ? 'false' : 'true');
+      });
+      btns.forEach(function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+
+    dots.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault(); stop();
+      show(i + (e.key === 'ArrowRight' ? 1 : -1));
+      btns[i].focus();
+    });
+    // Stop advancing the moment someone is reading or steering it.
+    stage.addEventListener('mouseenter', stop);
+    stage.addEventListener('focusin', stop);
+    dots.addEventListener('mouseenter', stop);
+
+    show(0);
+    if (!reducedMotion) timer = setInterval(function () { show(i + 1); }, 6000);
+  })();
+
+  // Re-measure once fonts and lazy images settle, so nothing drifts
+  if (hasGsap) {
+    window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
+    }
+  }
+});
+</script>
+</body>
+</html>
